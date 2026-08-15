@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convite — Churrasco de 18 Anos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  
+  :root{
+    --cor-fundo: #16120e;
+    --cor-fundo-2: #201a14;
+    --cor-brasa: #ff6a2b;
+    --cor-brasa-clara: #ffb238;
+    --cor-fumaca: #8f887d;
+    --cor-texto: #f3ede2;
+    --cor-texto-fraco: #beb4a4;
+    --cor-linha: #3a3128;
+    --fonte-display: 'Bebas Neue', sans-serif;
+    --fonte-corpo: 'Work Sans', sans-serif;
+  }
+</style>
+<style>
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--cor-fundo); color:var(--cor-texto); font-family:var(--fonte-corpo); -webkit-font-smoothing:antialiased;}
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(ellipse 750px 420px at 50% -8%, rgba(255,106,43,0.20), transparent 60%),
+      radial-gradient(ellipse 550px 320px at 95% 105%, rgba(255,178,56,0.10), transparent 60%),
+      radial-gradient(ellipse 400px 260px at -5% 60%, rgba(255,106,43,0.06), transparent 60%),
+      var(--cor-fundo);
+    overflow-x:hidden;
+  }
+  .wrap{ max-width:520px; margin:0 auto; padding:0 20px 72px; position:relative; }
+
+  
+  .brasas{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .brasa{
+    position:absolute; bottom:-10px; border-radius:50%;
+    background: radial-gradient(circle, var(--cor-brasa-clara), var(--cor-brasa) 60%, transparent 70%);
+    opacity:0; filter:blur(0.3px);
+    animation: subir linear infinite;
+  }
+  @keyframes subir{
+    0%{ transform:translateY(0) translateX(0) scale(1); opacity:0; }
+    8%{ opacity:.95; }
+    92%{ opacity:.4; }
+    100%{ transform:translateY(-105vh) translateX(var(--drift,10px)) scale(0.4); opacity:0; }
+  }
+
+  .fumaca{
+    position:absolute; bottom:-40px; border-radius:50%;
+    background: radial-gradient(circle, rgba(180,175,165,0.18), transparent 70%);
+    filter:blur(6px); opacity:0;
+    animation: subirFumaca linear infinite;
+  }
+  @keyframes subirFumaca{
+    0%{ transform:translateY(0) translateX(0) scale(0.6); opacity:0; }
+    15%{ opacity:.5; }
+    100%{ transform:translateY(-100vh) translateX(var(--drift,20px)) scale(2.2); opacity:0; }
+  }
+  @media (prefers-reduced-motion: reduce){ .brasa,.fumaca{ animation:none; display:none; } }
+
+ 
+  @keyframes surgir{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .surge{ opacity:0; animation:surgir .7s cubic-bezier(.2,.7,.3,1) forwards; }
+
+  header{ position:relative; z-index:1; text-align:center; padding:64px 0 28px; }
+  .eyebrow{
+    font-family:var(--fonte-corpo); font-weight:600; letter-spacing:.22em; text-transform:uppercase;
+    font-size:12px; color:var(--cor-brasa-clara); margin-bottom:14px;
+    animation-delay:.05s;
+  }
+  .numero18{
+    font-family:var(--fonte-display); font-size:min(38vw, 190px); line-height:0.8; letter-spacing:1px;
+    background:linear-gradient(180deg, #fff2df 0%, var(--cor-brasa-clara) 35%, var(--cor-brasa) 75%, #a83a12 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(255,140,50,0.25));
+    animation:surgir .8s cubic-bezier(.2,.7,.3,1) forwards, pulsarBrilho 4.5s ease-in-out .8s infinite;
+  }
+  @keyframes pulsarBrilho{
+    0%,100%{ filter:drop-shadow(0 0 18px rgba(255,140,50,0.22)); }
+    50%{ filter:drop-shadow(0 0 30px rgba(255,140,50,0.4)); }
+  }
+  .subtitulo{ font-family:var(--fonte-display); font-size:34px; letter-spacing:.5px; margin-top:6px; color:var(--cor-texto); animation-delay:.15s; }
+  .nome-aniversariante{ color:var(--cor-brasa-clara); }
+  .frase{ font-size:15px; color:var(--cor-texto-fraco); margin-top:10px; max-width:340px; margin-inline:auto; line-height:1.5; animation-delay:.22s; }
+
+  
+  .countdown{ position:relative; z-index:1; display:flex; gap:8px; justify-content:center; margin:0 0 8px; animation-delay:.3s; }
+  .countdown .bloco{
+    flex:1; max-width:80px; background:linear-gradient(180deg, rgba(255,255,255,0.025), transparent), var(--cor-fundo-2);
+    border:1px solid var(--cor-linha); border-radius:12px;
+    padding:12px 4px 10px; text-align:center; position:relative; overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.25);
+    transition:border-color .3s ease;
+  }
+  .countdown .bloco::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--cor-brasa-clara), transparent);
+    opacity:.6; animation:varrer 3s ease-in-out infinite;
+  }
+  @keyframes varrer{ 0%,100%{ opacity:.35; } 50%{ opacity:.85; } }
+  .countdown .valor{
+    font-family:var(--fonte-display); font-size:30px; line-height:1;
+    background:linear-gradient(180deg, #fff2df, var(--cor-brasa-clara));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    display:inline-block;
+  }
+  .countdown .valor.tick{ animation:tick .35s ease; }
+  @keyframes tick{ 0%{ transform:translateY(-6px); opacity:0; } 100%{ transform:translateY(0); opacity:1; } }
+  .countdown .rotulo{ font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--cor-fumaca); margin-top:4px; font-weight:600; }
+  .countdown-legenda{ text-align:center; font-size:12px; color:var(--cor-texto-fraco); margin-bottom:30px; animation-delay:.36s; }
+  .countdown-fim{ text-align:center; font-family:var(--fonte-display); font-size:20px; color:var(--cor-brasa-clara); margin-bottom:30px; }
+
+ 
+  .grelha{ position:relative; z-index:1; display:flex; align-items:center; gap:10px; margin:36px 0; animation-delay:.4s; }
+  .grelha span{ flex:1; height:1px; background:repeating-linear-gradient(90deg, var(--cor-linha) 0 6px, transparent 6px 12px); }
+  .grelha b{ font-family:var(--fonte-display); letter-spacing:.2em; font-size:12px; color:var(--cor-fumaca); text-transform:uppercase; }
+
+  .cardapio{
+    position:relative; z-index:1; display:flex; flex-direction:column; gap:0;
+    border:1px solid var(--cor-linha); border-radius:14px; overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,0.025), transparent);
+    box-shadow:0 10px 30px rgba(0,0,0,0.28);
+    animation-delay:.46s;
+  }
+  .item{ display:flex; align-items:flex-start; gap:14px; padding:18px 18px; border-bottom:1px solid var(--cor-linha); transition:background .2s ease; }
+  .item:last-child{ border-bottom:none; }
+  .item:hover{ background:rgba(255,255,255,0.02); }
+  .item .icone{ font-size:22px; line-height:1; margin-top:2px; filter:drop-shadow(0 0 6px rgba(255,140,50,0.25)); }
+  .item .rotulo{ font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--cor-fumaca); font-weight:600; }
+  .item .valor{ font-size:17px; font-weight:600; margin-top:3px; }
+  .item .comp{ font-size:13px; color:var(--cor-texto-fraco); margin-top:2px; }
+
+  .rodape{ position:relative; z-index:1; text-align:center; margin-top:48px; animation-delay:.55s; }
+  .rodape .brasa-icone{ font-size:20px; margin-bottom:10px; display:inline-block; animation:tremeluzir 2.4s ease-in-out infinite; }
+  @keyframes tremeluzir{ 0%,100%{ transform:scale(1); opacity:.85; } 50%{ transform:scale(1.12); opacity:1; } }
+  .rodape p{ font-size:13px; color:var(--cor-texto-fraco); }
+  .rodape .assinatura{ font-family:var(--fonte-display); font-size:20px; color:var(--cor-brasa-clara); margin-top:6px; letter-spacing:.4px; }
+</style>
+</head>
+<body>
+
+<div class="brasas" id="brasas"></div>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow surge">Você está convidado(a) para o churrasco de</div>
+    <div class="numero18">18</div>
+    <div class="subtitulo surge">anos de <span class="nome-aniversariante" id="tituloNome">[Nome do Aniversariante]</span></div>
+    <p class="frase surge">Uma noite de carvão aceso, boa carne e gente querida. Vem celebrar essa nova fase comigo!</p>
+  </header>
+
+  <div class="countdown surge" id="countdownBlocos">
+    <div class="bloco"><div class="valor" id="cdDias">--</div><div class="rotulo">dias</div></div>
+    <div class="bloco"><div class="valor" id="cdHoras">--</div><div class="rotulo">horas</div></div>
+    <div class="bloco"><div class="valor" id="cdMin">--</div><div class="rotulo">min</div></div>
+    <div class="bloco"><div class="valor" id="cdSeg">--</div><div class="rotulo">seg</div></div>
+  </div>
+  <p class="countdown-legenda surge" id="countdownLegenda">para o carvão acender 🔥</p>
+  <p class="countdown-fim" id="countdownFim" style="display:none;">O churrasco começou! 🔥</p>
+
+  <div class="grelha surge"><span></span><b>Detalhes</b><span></span></div>
+
+  <div class="cardapio surge">
+    <div class="item">
+      <div class="icone">📅</div>
+      <div>
+        <div class="rotulo">Data</div>
+        <div class="valor" id="dataEvento">[Data do evento]</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="icone">⏰</div>
+      <div>
+        <div class="rotulo">Horário</div>
+        <div class="valor" id="horaEvento">[Horário]</div>
+      </div>
+    </div>
+    <div class="item">
+      <div class="icone">📍</div>
+      <div>
+        <div class="rotulo">Local</div>
+        <div class="valor" id="localEvento">[Endereço do churrasco]</div>
+        <div class="comp" id="complementoEvento">[Referência ou complemento, se houver]</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rodape surge">
+    <div class="brasa-icone">🔥</div>
+    <p>Com carinho,</p>
+    <div class="assinatura" id="assinatura">[Seu nome]</div>
+  </div>
+</div>
+
+<script>
+
+const CONFIG = {
+  nomeAniversariante: "Lucas",
+  data: "Quarta-feira, 19 de agosto de 2026",
+  hora: "A partir das 19h30",
+  local: "Minha casa",
+  
+  dataHoraEvento: "2026-08-19T19:30:00",
+  assinatura: "Lucas"
+};
+
+document.getElementById('tituloNome').textContent = CONFIG.nomeAniversariante;
+document.getElementById('dataEvento').textContent = CONFIG.data;
+document.getElementById('horaEvento').textContent = CONFIG.hora;
+document.getElementById('localEvento').textContent = CONFIG.local;
+document.getElementById('complementoEvento').textContent = CONFIG.complemento;
+document.getElementById('assinatura').textContent = CONFIG.assinatura;
+
+
+document.querySelectorAll('.surge').forEach((el, i)=>{
+  if(!el.style.animationDelay){
+    el.style.animationDelay = (i * 0.08) + 's';
+  }
+});
+
+
+(function criarParticulas(){
+  const container = document.getElementById('brasas');
+
+  for(let i=0;i<14;i++){
+    const b = document.createElement('div');
+    b.className = 'brasa';
+    const size = 3 + Math.random()*5;
+    b.style.width = size+'px';
+    b.style.height = size+'px';
+    b.style.left = Math.random()*100+'%';
+    b.style.setProperty('--drift', (Math.random()*60-30)+'px');
+    b.style.animationDuration = (7+Math.random()*8)+'s';
+    b.style.animationDelay = (Math.random()*10)+'s';
+    container.appendChild(b);
+  }
+
+  for(let i=0;i<6;i++){
+    const f = document.createElement('div');
+    f.className = 'fumaca';
+    const size = 30 + Math.random()*40;
+    f.style.width = size+'px';
+    f.style.height = size+'px';
+    f.style.left = Math.random()*100+'%';
+    f.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    f.style.animationDuration = (14+Math.random()*10)+'s';
+    f.style.animationDelay = (Math.random()*12)+'s';
+    container.appendChild(f);
+  }
+})();
+
+
+(function iniciarCountdown(){
+  const alvo = new Date(CONFIG.dataHoraEvento).getTime();
+  const elDias = document.getElementById('cdDias');
+  const elHoras = document.getElementById('cdHoras');
+  const elMin = document.getElementById('cdMin');
+  const elSeg = document.getElementById('cdSeg');
+  const blocos = document.getElementById('countdownBlocos');
+  const legenda = document.getElementById('countdownLegenda');
+  const fim = document.getElementById('countdownFim');
+
+  if(isNaN(alvo)) return; 
+
+  function definir(el, novoValor){
+    if(el.textContent !== novoValor){
+      el.textContent = novoValor;
+      el.classList.remove('tick');
+      void el.offsetWidth; 
+      el.classList.add('tick');
+    }
+  }
+
+  function atualizar(){
+    const agora = Date.now();
+    const diff = alvo - agora;
+
+    if(diff <= 0){
+      blocos.style.display = 'none';
+      legenda.style.display = 'none';
+      fim.style.display = 'block';
+      clearInterval(intervalo);
+      return;
+    }
+
+    const dias = Math.floor(diff / (1000*60*60*24));
+    const horas = Math.floor((diff / (1000*60*60)) % 24);
+    const min = Math.floor((diff / (1000*60)) % 60);
+    const seg = Math.floor((diff / 1000) % 60);
+
+    definir(elDias, String(dias));
+    definir(elHoras, String(horas).padStart(2,'0'));
+    definir(elMin, String(min).padStart(2,'0'));
+    definir(elSeg, String(seg).padStart(2,'0'));
+  }
+
+  atualizar();
+  const intervalo = setInterval(atualizar, 1000);
+})();
+</script>
+
+</body>
+</html>
